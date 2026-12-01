@@ -211,8 +211,8 @@ class ResumeView(APIView):
         # else:
         #     old_path = resume.file.name
 
-        # resume.original_name = _display_name(upload.name)
-        # resume.size_bytes = upload.size
+        resume.original_name = _display_name(upload.name)
+        resume.size_bytes = upload.size
         # resume.file = upload
         # resume.extracted_text = ''
         resume.text_status = Resume.TextStatus.PENDING

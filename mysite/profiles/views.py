@@ -198,12 +198,12 @@ class ResumeView(APIView):
 
 
 
-        # post(self, request):
-        # serializer = ResumeUploadSerializer(data=request.data)
-        # serializer.is_valid(raise_exception=True)
-        # upload = serializer.validated_data['file']
+        post(self, request):
+        serializer = ResumeUploadSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        upload = serializer.validated_data['file']
 
-        # resume = Resume.objects.filter(user=request.user).first()
+        resume = Resume.objects.filter(user=request.user).first()
         # created = resume is None
         # old_path = None
         # if created:

@@ -204,12 +204,12 @@ class ResumeView(APIView):
         upload = serializer.validated_data['file']
 
         resume = Resume.objects.filter(user=request.user).first()
-        # created = resume is None
-        # old_path = None
-        # if created:
-        #     resume = Resume(user=request.user)
-        # else:
-        #     old_path = resume.file.name
+        created = resume is None
+        old_path = None
+        if created:
+            resume = Resume(user=request.user)
+        else:
+            old_path = resume.file.name
 
         resume.original_name = _display_name(upload.name)
         resume.size_bytes = upload.size

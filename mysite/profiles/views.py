@@ -221,3 +221,11 @@ class ResumeView(APIView):
 
         if old_path and old_path != resume.file.name:
             resume.file.storage.delete(old_path)
+
+
+            ize_bytes = upload.size
+        resume.file = upload
+        resume.extracted_text = ''
+        resume.text_status = Resume.TextStatus.PENDING
+        resume.save()
+        extract_resume_text(resume)

@@ -257,15 +257,15 @@ serializer = ResumeUploadSerializer(data=request.data)
         # resume.file = upload
 
          if old_path and old_path != resume.file.name:
+        # #     resume.file.storage.delete(old_path)
+
+
+        # # #     ize_bytes = upload.size
+        # # resume.file = upload
+        
+        # if old_path and old_path != resume.file.name:
         #     resume.file.storage.delete(old_path)
 
 
         # #     ize_bytes = upload.size
         # resume.file = upload
-        
-        if old_path and old_path != resume.file.name:
-            resume.file.storage.delete(old_path)
-
-
-        #     ize_bytes = upload.size
-        resume.file = upload

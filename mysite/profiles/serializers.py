@@ -63,6 +63,9 @@ class ResumeSerializer(serializers.ModelSerializer):
             'text_status',
             'text_characters',
             'text_preview',
+            'analysis_status',
+            'analyzed_at',
+            'candidate_data',
         )
         read_only_fields = fields
 

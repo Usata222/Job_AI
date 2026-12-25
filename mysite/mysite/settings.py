@@ -155,10 +155,15 @@ REST_FRAMEWORK = {
         'password_reset': '3/hour',
         'password_reset_confirm': '10/hour',
         'resume_upload': '10/hour',
+        'ai_analysis': '10/hour',
     },
 }
 
 RESUME_MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB
+
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
+GEMINI_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
+GEMINI_TIMEOUT_SECONDS = int(os.environ.get('GEMINI_TIMEOUT_SECONDS', '45'))
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),

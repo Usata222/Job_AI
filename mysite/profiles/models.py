@@ -93,6 +93,10 @@ class Resume(models.Model):
         NO_TEXT = 'no_text', 'No readable text found'
         FAILED = 'failed', 'Could not be read'
 
+    class AnalysisStatus(models.TextChoices):
+        NOT_RUN = 'not_run', 'Not analysed yet'
+        DONE = 'done', 'Analysed'
+
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -106,6 +110,11 @@ class Resume(models.Model):
     text_status = models.CharField(
         max_length=20, choices=TextStatus.choices, default=TextStatus.PENDING
     )
+    candidate_data = models.JSONField(null=True, blank=True)
+    analysis_status = models.CharField(
+        max_length=20, choices=AnalysisStatus.choices, default=AnalysisStatus.NOT_RUN
+    )
+    analyzed_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
         return f'Resume of {self.user.email}'

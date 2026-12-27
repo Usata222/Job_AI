@@ -199,17 +199,17 @@ class ResumeAnalyzeView(APIView):
 
             #     except AnalysisUnavailable:
             # return Response(
-                {'detail': 'AI analysis is not available right now. Please try again later.'},
-                status=status.HTTP_503_SERVICE_UNAVAILABLE,
-            )
-        # except AnalysisFailed:
-        #     return Response(
-        #         {'detail': "We couldn't analyse this resume. Please try again."},
-        #         status=status.HTTP_502_BAD_GATEWAY,
+        #         {'detail': 'AI analysis is not available right now. Please try again later.'},
+        #         status=status.HTTP_503_SERVICE_UNAVAILABLE,
         #     )
+        # # except AnalysisFailed:
+            return Response(
+                {'detail': "We couldn't analyse this resume. Please try again."},
+                status=status.HTTP_502_BAD_GATEWAY,
+        # #     )
 
-        resume.candidate_data = data
-        resume.analysis_status = Resume.AnalysisStatus.DONE
+        # resume.candidate_data = data
+        # resume.analysis_status = Resume.AnalysisStatus.DONE
         resume.analyzed_at = timezone.now()
-        # resume.save(update_fields=['candidate_data', 'analysis_status', 'analyzed_at'])
-        # return Response(ResumeSerializer(resume).data)
+        resume.save(update_fields=['candidate_data', 'analysis_status', 'analyzed_at'])
+        return Response(ResumeSerializer(resume).data)

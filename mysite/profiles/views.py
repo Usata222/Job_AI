@@ -213,3 +213,21 @@ class ResumeAnalyzeView(APIView):
         resume.analyzed_at = timezone.now()
         resume.save(update_fields=['candidate_data', 'analysis_status', 'analyzed_at'])
         return Response(ResumeSerializer(resume).data)
+
+
+
+        #    # # except AnalysisFailed:
+        #     return Response(
+        #         {'detail': "We couldn't analyse this resume. Please try again."},
+        #         status=status.HTTP_502_BAD_GATEWAY,
+        # # #     )
+
+        # # resume.candidate_data = data
+        # # resume.analysis_status = Resume.AnalysisStatus.DON
+             return Response(
+                {'detail': "We couldn't analyse this resume. Please try again."},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        resume.candidate_data = data
+        resume.analysis_status = Resume.AnalysisStatus.DON

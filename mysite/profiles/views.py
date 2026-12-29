@@ -222,12 +222,13 @@ class ResumeAnalyzeView(APIView):
         #         status=status.HTTP_502_BAD_GATEWAY,
         # # #     )
 
-        # # resume.candidate_data = data
-        # # resume.analysis_status = Resume.AnalysisStatus.DON
+        resume.candidate_data = data
+        resume.analysis_status = Resume.AnalysisStatus.DON
              return Response(
                 {'detail': "We couldn't analyse this resume. Please try again."},
                 status=status.HTTP_502_BAD_GATEWAY,
             )
 
-        resume.candidate_data = data
-        resume.analysis_status = Resume.AnalysisStatus.DON
+        # resume.candidate_data = data
+        # resume.analysis_status = Resume.AnalysisStatus.DON
+        
